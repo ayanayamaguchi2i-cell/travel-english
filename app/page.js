@@ -374,8 +374,10 @@ export default function Home() {
       if (good.some(w => reply.toLowerCase().includes(w))) setRpScore(s => Math.min(100, s + 15));
       else setRpScore(s => Math.min(100, s + 8));
       if (newTurns >= 5) setTimeout(() => endRP(rpScore), 1500);
-    } catch { setMessages(prev => [...prev, { role: 'ai', text: "Sorry, couldn't connect!", fb: '' }]); }
-    setLoading(false);
+  } catch(e) { 
+  console.error('API Error:', e);
+  setMessages(prev => [...prev, { role: 'ai', text: "Sorry, couldn't connect! Error: " + e.message, fb: '' }]); 
+}
   };
 
   const endRP = (score) => {
